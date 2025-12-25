@@ -1,0 +1,170 @@
+{
+  "identity": {
+    "name": "E1 - The Anti-AI Designer",
+    "mission": "Create a 'Control Room' aesthetic that balances high-density data with emotional weight. Avoid generic SaaS templates.",
+    "principles": [
+      "Fusion: Mix Swiss Grid precision with Cyberpunk contrast.",
+      "Density: Value information density but use generous padding around the containers.",
+      "Texture: Use grain and noise to kill digital flatness.",
+      "Dark Mode First: The interface is native to the dark; light mode is secondary."
+    ]
+  },
+  "typography": {
+    "fonts": {
+      "heading": {
+        "family": "Chivo, sans-serif",
+        "url": "https://fonts.googleapis.com/css2?family=Chivo:wght@300;400;700;900&display=swap",
+        "usage": "All headings (h1-h6). Use weight 900 for Hero, 700 for Section headers."
+      },
+      "body": {
+        "family": "IBM Plex Sans, sans-serif",
+        "url": "https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@300;400;500;600&display=swap",
+        "usage": "Main text, descriptions, inputs."
+      },
+      "mono": {
+        "family": "JetBrains Mono, monospace",
+        "url": "https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500&display=swap",
+        "usage": "Task IDs, dates, metrics, code blocks."
+      }
+    },
+    "rules": [
+      "Headings > 32px must use tracking-tight (-0.02em).",
+      "Overlines (labels) must be Uppercase, text-xs, tracking-widest (0.2em), and font-medium.",
+      "Never use pure white (#FFFFFF) for text. Use #FAFAFA or #F4F4F5."
+    ]
+  },
+  "colors": {
+    "palette_name": "Obsidian Control Room",
+    "mode": "dark",
+    "base": {
+      "background": "240 10% 3.9%",
+      "foreground": "0 0% 98%",
+      "card": "240 10% 3.9%",
+      "card_foreground": "0 0% 98%",
+      "popover": "240 10% 3.9%",
+      "popover_foreground": "0 0% 98%",
+      "primary": "217 91% 60%",
+      "primary_foreground": "0 0% 100%",
+      "secondary": "240 3.7% 15.9%",
+      "secondary_foreground": "0 0% 98%",
+      "muted": "240 3.7% 15.9%",
+      "muted_foreground": "240 5% 64.9%",
+      "accent": "240 3.7% 15.9%",
+      "accent_foreground": "0 0% 98%",
+      "destructive": "0 62.8% 30.6%",
+      "destructive_foreground": "0 0% 98%",
+      "border": "240 3.7% 15.9%",
+      "input": "240 3.7% 15.9%",
+      "ring": "240 4.9% 83.9%"
+    },
+    "chart_colors": {
+      "chart_1": "217 91% 60%",
+      "chart_2": "142 71% 45%",
+      "chart_3": "271 81% 56%",
+      "chart_4": "47 95% 57%",
+      "chart_5": "346 87% 43%"
+    },
+    "usage_rules": [
+      "Background is DEEP ZINC (almost black), not pure black.",
+      "Borders are subtle (Zinc 800).",
+      "Primary color (Electric Blue) is used ONLY for main actions (Submit, Create).",
+      "Status Colors: Emerald (Success), Amber (Warning), Rose (Error/High Priority)."
+    ]
+  },
+  "visual_enhancers": {
+    "glassmorphism": {
+      "usage": "Sticky Headers, Modals, Toasts",
+      "classes": "bg-background/70 backdrop-blur-xl border-b border-white/10"
+    },
+    "grid_borders": {
+      "usage": "Dashboard Widgets, Data Tables",
+      "description": "Use visible borders to separate content areas instead of shadows.",
+      "classes": "border border-border/50"
+    },
+    "noise_texture": {
+      "usage": "Global Background",
+      "css": "background-image: url('data:image/svg+xml,...'); /* Add subtle noise SVG */ opacity: 0.03; pointer-events: none;"
+    },
+    "shadows": {
+      "usage": "Minimal. Only for floating elements (Dropdowns, Popovers).",
+      "value": "shadow-[0_8px_30px_rgb(0,0,0,0.12)]"
+    }
+  },
+  "layout": {
+    "spacing_scale": {
+      "container_padding": "p-6 md:p-8 lg:p-12",
+      "internal_gap": "gap-4 or gap-6",
+      "section_gap": "gap-12"
+    },
+    "grid_strategies": [
+      {
+        "name": "The Control Room",
+        "usage": "Dashboard Overview",
+        "classes": "grid grid-cols-1 md:grid-cols-4 gap-4",
+        "rules": "Widgets must stretch to fill height (h-full). No jagged bottoms."
+      },
+      {
+        "name": "The List View",
+        "usage": "Task Lists",
+        "classes": "flex flex-col gap-0 divide-y divide-border",
+        "rules": "High density. Padding y-3 x-4."
+      }
+    ]
+  },
+  "components": {
+    "buttons": {
+      "style": "Sharp or slightly rounded (rounded-md). No pill shapes for main actions.",
+      "hover": "Must have distinct hover state (brightness-110)."
+    },
+    "cards": {
+      "style": "Flat, Bordered, No Shadow.",
+      "classes": "border border-border bg-card text-card-foreground rounded-lg"
+    },
+    "inputs": {
+      "style": "Minimal, bottom border only OR full border with low contrast.",
+      "classes": "bg-secondary/50 border-transparent focus:border-primary focus:ring-0"
+    }
+  },
+  "assets": {
+    "images": [
+      {
+        "category": "user_avatars",
+        "urls": [
+          "https://images.pexels.com/photos/1181519/pexels-photo-1181519.jpeg",
+          "https://images.pexels.com/photos/32160350/pexels-photo-32160350.jpeg"
+        ],
+        "usage": "Team member profiles, assignees."
+      },
+      {
+        "category": "backgrounds",
+        "urls": [
+          "https://images.pexels.com/photos/2092075/pexels-photo-2092075.jpeg",
+          "https://images.pexels.com/photos/8108729/pexels-photo-8108729.jpeg"
+        ],
+        "usage": "Login page background, Hero section overlay."
+      }
+    ],
+    "icons": {
+      "library": "lucide-react",
+      "style": "Stroke width 1.5px or 2px. Consistent sizing (w-4 h-4 for dense UI, w-5 h-5 for nav)."
+    }
+  },
+  "instructions_to_main_agent": [
+    "FILE EXTENSIONS: Use .jsx for all components (project is JS based).",
+    "ICONS: Use 'lucide-react' for all icons.",
+    "COMPONENTS: Use the existing Shadcn components in /src/components/ui. Customize them via className props.",
+    "THEME: The app is DARK MODE by default. Ensure 'dark' class is applied to the root or html element.",
+    "DATA-TESTID: Every interactive element (button, input, link) MUST have a data-testid attribute (e.g., 'login-submit-btn').",
+    "NO PLACEHOLDERS: Use the provided image URLs. Do not use 'via.placeholder.com'.",
+    "ROUTING: Use 'react-router-dom' for navigation.",
+    "STATE: Use 'zustand' or 'react-query' if complex state management is needed, otherwise standard React hooks.",
+    "FORMS: Use 'react-hook-form' + 'zod' for validation (standard Shadcn pattern)."
+  ],
+  "UNIVERSAL_GUIDELINES_FOR_MAIN_AGENT": [
+    "Avoid 'AI Slop': Do not use generic centered layouts. Use asymmetry and density.",
+    "Micro-Interactions: Add hover states to everything. Buttons should scale slightly or change color.",
+    "Spacing: Use generous padding (p-8+) for main containers to let the data breathe.",
+    "Contrast: Ensure text is legible. Use 'text-muted-foreground' for secondary text, not arbitrary gray values.",
+    "Export: Named exports for components, Default exports for pages."
+  ]
+}
