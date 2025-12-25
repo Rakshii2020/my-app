@@ -6,14 +6,18 @@ import { Input } from '../components/ui/input';
 import { Label } from '../components/ui/label';
 import { Avatar, AvatarFallback, AvatarImage } from '../components/ui/avatar';
 import { Separator } from '../components/ui/separator';
+import { Switch } from '../components/ui/switch';
 import { useAuth } from '../context/AuthContext';
+import { useTheme } from '../context/ThemeContext';
 import { usersApi } from '../lib/api';
-import { User, Mail, Shield, Loader2 } from 'lucide-react';
+import { User, Mail, Shield, Bell, Moon, Sun, Loader2 } from 'lucide-react';
 import { toast } from 'sonner';
 
 export default function SettingsPage() {
   const { user, updateUser } = useAuth();
+  const { theme, toggleTheme } = useTheme();
   const [name, setName] = useState(user?.name || '');
+  const [emailNotifications, setEmailNotifications] = useState(user?.email_notifications !== false);
   const [saving, setSaving] = useState(false);
 
   const handleSave = async () => {
@@ -24,15 +28,20 @@ export default function SettingsPage() {
 
     setSaving(true);
     try {
-      const response = await usersApi.updateProfile({ name });
+      const response = await usersApi.updateProfile({ 
+        name,
+        email_notifications: emailNotifications 
+      });
       updateUser(response.data);
-      toast.success('Profile updated');
+      toast.success('Settings saved');
     } catch (error) {
-      toast.error('Failed to update profile');
+      toast.error('Failed to save settings');
     } finally {
       setSaving(false);
     }
   };
+
+  const hasChanges = name !== user?.name || emailNotifications !== (user?.email_notifications !== false);
 
   return (
     <div data-testid="settings-page">
@@ -97,22 +106,59 @@ export default function SettingsPage() {
                 Email cannot be changed
               </p>
             </div>
+          </CardContent>
+        </Card>
 
-            <Button
-              onClick={handleSave}
-              disabled={saving || name === user?.name}
-              className="bg-primary hover:brightness-110"
-              data-testid="save-settings-btn"
-            >
-              {saving ? (
-                <>
-                  <Loader2 className="w-4 h-4 mr-2 animate-spin" />
-                  Saving...
-                </>
-              ) : (
-                'Save Changes'
-              )}
-            </Button>
+        {/* Preferences Card */}
+        <Card className="border border-border/50">
+          <CardHeader>
+            <CardTitle className="flex items-center gap-2">
+              <Bell className="w-5 h-5" />
+              Preferences
+            </CardTitle>
+          </CardHeader>
+          <CardContent className="space-y-6">
+            {/* Theme Toggle */}
+            <div className="flex items-center justify-between">
+              <div className="flex items-center gap-3">
+                {theme === 'dark' ? (
+                  <Moon className="w-5 h-5 text-muted-foreground" />
+                ) : (
+                  <Sun className="w-5 h-5 text-muted-foreground" />
+                )}
+                <div>
+                  <p className="font-medium">Dark Mode</p>
+                  <p className="text-sm text-muted-foreground">
+                    Toggle between light and dark theme
+                  </p>
+                </div>
+              </div>
+              <Switch
+                checked={theme === 'dark'}
+                onCheckedChange={toggleTheme}
+                data-testid="theme-toggle"
+              />
+            </div>
+
+            <Separator />
+
+            {/* Email Notifications Toggle */}
+            <div className="flex items-center justify-between">
+              <div className="flex items-center gap-3">
+                <Mail className="w-5 h-5 text-muted-foreground" />
+                <div>
+                  <p className="font-medium">Email Notifications</p>
+                  <p className="text-sm text-muted-foreground">
+                    Receive email reminders for due tasks
+                  </p>
+                </div>
+              </div>
+              <Switch
+                checked={emailNotifications}
+                onCheckedChange={setEmailNotifications}
+                data-testid="email-notifications-toggle"
+              />
+            </div>
           </CardContent>
         </Card>
 
@@ -137,6 +183,23 @@ export default function SettingsPage() {
             </div>
           </CardContent>
         </Card>
+
+        {/* Save Button */}
+        <Button
+          onClick={handleSave}
+          disabled={saving || !hasChanges}
+          className="w-full bg-primary hover:brightness-110"
+          data-testid="save-settings-btn"
+        >
+          {saving ? (
+            <>
+              <Loader2 className="w-4 h-4 mr-2 animate-spin" />
+              Saving...
+            </>
+          ) : (
+            'Save Changes'
+          )}
+        </Button>
       </div>
     </div>
   );

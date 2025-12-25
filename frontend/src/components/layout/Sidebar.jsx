@@ -10,12 +10,14 @@ import {
   Settings,
   LogOut,
   ChevronRight,
+  Kanban,
 } from 'lucide-react';
 import { cn } from '../../lib/utils';
 
 const navItems = [
   { icon: LayoutDashboard, label: 'Dashboard', path: '/' },
   { icon: ListTodo, label: 'Tasks', path: '/tasks' },
+  { icon: Kanban, label: 'Kanban', path: '/kanban' },
   { icon: Users, label: 'Team', path: '/team' },
   { icon: Settings, label: 'Settings', path: '/settings' },
 ];

@@ -41,7 +41,7 @@ export const authApi = {
 // Users
 export const usersApi = {
   getAll: () => api.get('/users'),
-  updateProfile: (data) => api.put('/users/profile', null, { params: data }),
+  updateProfile: (data) => api.put('/users/profile', data),
 };
 
 // Tasks
@@ -51,12 +51,18 @@ export const tasksApi = {
   create: (data) => api.post('/tasks', data),
   update: (id, data) => api.put(`/tasks/${id}`, data),
   delete: (id) => api.delete(`/tasks/${id}`),
+  exportCsv: () => api.get('/tasks/export/csv', { responseType: 'blob' }),
 };
 
 // Comments
 export const commentsApi = {
   getAll: (taskId) => api.get(`/tasks/${taskId}/comments`),
   create: (taskId, data) => api.post(`/tasks/${taskId}/comments`, data),
+};
+
+// Activity
+export const activityApi = {
+  getTaskActivity: (taskId) => api.get(`/tasks/${taskId}/activity`),
 };
 
 // Notifications

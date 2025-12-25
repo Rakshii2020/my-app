@@ -14,8 +14,10 @@ import { TaskCard } from '../components/tasks/TaskCard';
 import { TaskModal } from '../components/tasks/TaskModal';
 import { TaskDetail } from '../components/tasks/TaskDetail';
 import { tasksApi, usersApi, categoriesApi } from '../lib/api';
-import { Plus, Search, Filter, ListTodo, Loader2, X } from 'lucide-react';
+import { Plus, Search, ListTodo, Loader2, X, Download, FileText } from 'lucide-react';
 import { toast } from 'sonner';
+import { jsPDF } from 'jspdf';
+import autoTable from 'jspdf-autotable';
 
 export default function TasksPage() {
   const [tasks, setTasks] = useState([]);
@@ -95,6 +97,60 @@ export default function TasksPage() {
     setPriorityFilter('');
     setCategoryFilter('');
     setAssigneeFilter('');
+  };
+
+  const handleExportCsv = async () => {
+    try {
+      const response = await tasksApi.exportCsv();
+      const blob = new Blob([response.data], { type: 'text/csv' });
+      const url = window.URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = 'tasks_export.csv';
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+      window.URL.revokeObjectURL(url);
+      toast.success('Tasks exported to CSV');
+    } catch (error) {
+      toast.error('Failed to export tasks');
+    }
+  };
+
+  const handleExportPdf = () => {
+    try {
+      const doc = new jsPDF();
+      
+      // Title
+      doc.setFontSize(20);
+      doc.text('TaskFlow - Tasks Export', 14, 22);
+      doc.setFontSize(10);
+      doc.text(`Generated on ${new Date().toLocaleDateString()}`, 14, 30);
+      
+      // Table data
+      const tableData = tasks.map((task) => [
+        task.title,
+        task.status.replace('_', ' '),
+        task.priority,
+        task.category || '-',
+        task.due_date?.slice(0, 10) || '-',
+        task.assignee_name || '-',
+      ]);
+      
+      autoTable(doc, {
+        startY: 40,
+        head: [['Title', 'Status', 'Priority', 'Category', 'Due Date', 'Assignee']],
+        body: tableData,
+        theme: 'striped',
+        headStyles: { fillColor: [59, 130, 246] },
+        styles: { fontSize: 8 },
+      });
+      
+      doc.save('tasks_export.pdf');
+      toast.success('Tasks exported to PDF');
+    } catch (error) {
+      toast.error('Failed to export tasks');
+    }
   };
 
   const hasFilters = search || statusFilter || priorityFilter || categoryFilter || assigneeFilter;
@@ -186,17 +242,41 @@ export default function TasksPage() {
                   <X className="w-4 h-4" />
                 </Button>
               )}
+            </div>
+          </div>
 
+          {/* Actions Row */}
+          <div className="flex flex-wrap items-center gap-2 mt-4 pt-4 border-t border-border/50">
+            <Button
+              onClick={() => {
+                setSelectedTask(null);
+                setTaskModalOpen(true);
+              }}
+              className="bg-primary hover:brightness-110"
+              data-testid="new-task-btn"
+            >
+              <Plus className="w-4 h-4 mr-2" />
+              New Task
+            </Button>
+            
+            <div className="ml-auto flex gap-2">
               <Button
-                onClick={() => {
-                  setSelectedTask(null);
-                  setTaskModalOpen(true);
-                }}
-                className="bg-primary hover:brightness-110"
-                data-testid="new-task-btn"
+                variant="outline"
+                size="sm"
+                onClick={handleExportCsv}
+                data-testid="export-csv-btn"
               >
-                <Plus className="w-4 h-4 mr-2" />
-                New Task
+                <Download className="w-4 h-4 mr-2" />
+                CSV
+              </Button>
+              <Button
+                variant="outline"
+                size="sm"
+                onClick={handleExportPdf}
+                data-testid="export-pdf-btn"
+              >
+                <FileText className="w-4 h-4 mr-2" />
+                PDF
               </Button>
             </div>
           </div>
