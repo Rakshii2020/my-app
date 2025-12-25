@@ -4,6 +4,7 @@ import {
   DialogContent,
   DialogHeader,
   DialogTitle,
+  DialogDescription,
 } from '../ui/dialog';
 import { Button } from '../ui/button';
 import { Input } from '../ui/input';
@@ -134,6 +135,9 @@ export const TaskModal = ({ open, onClose, task, onSuccess }) => {
       >
         <DialogHeader>
           <DialogTitle>{isEdit ? 'Edit Task' : 'Create New Task'}</DialogTitle>
+          <DialogDescription>
+            {isEdit ? 'Update the task details below.' : 'Fill in the details to create a new task.'}
+          </DialogDescription>
         </DialogHeader>
 
         <form onSubmit={handleSubmit} className="space-y-4 mt-4">
