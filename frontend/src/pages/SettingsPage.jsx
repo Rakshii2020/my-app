@@ -1,0 +1,143 @@
+import { useState } from 'react';
+import { Header } from '../components/layout/Header';
+import { Card, CardContent, CardHeader, CardTitle } from '../components/ui/card';
+import { Button } from '../components/ui/button';
+import { Input } from '../components/ui/input';
+import { Label } from '../components/ui/label';
+import { Avatar, AvatarFallback, AvatarImage } from '../components/ui/avatar';
+import { Separator } from '../components/ui/separator';
+import { useAuth } from '../context/AuthContext';
+import { usersApi } from '../lib/api';
+import { User, Mail, Shield, Loader2 } from 'lucide-react';
+import { toast } from 'sonner';
+
+export default function SettingsPage() {
+  const { user, updateUser } = useAuth();
+  const [name, setName] = useState(user?.name || '');
+  const [saving, setSaving] = useState(false);
+
+  const handleSave = async () => {
+    if (!name.trim()) {
+      toast.error('Name is required');
+      return;
+    }
+
+    setSaving(true);
+    try {
+      const response = await usersApi.updateProfile({ name });
+      updateUser(response.data);
+      toast.success('Profile updated');
+    } catch (error) {
+      toast.error('Failed to update profile');
+    } finally {
+      setSaving(false);
+    }
+  };
+
+  return (
+    <div data-testid="settings-page">
+      <Header title="Settings" />
+
+      <div className="p-6 md:p-8 lg:p-12 max-w-2xl space-y-6">
+        {/* Profile Card */}
+        <Card className="border border-border/50">
+          <CardHeader>
+            <CardTitle className="flex items-center gap-2">
+              <User className="w-5 h-5" />
+              Profile Settings
+            </CardTitle>
+          </CardHeader>
+          <CardContent className="space-y-6">
+            {/* Avatar */}
+            <div className="flex items-center gap-6">
+              <Avatar className="w-20 h-20">
+                <AvatarImage src={user?.avatar} alt={user?.name} />
+                <AvatarFallback className="text-2xl bg-secondary">
+                  {user?.name?.charAt(0)?.toUpperCase()}
+                </AvatarFallback>
+              </Avatar>
+              <div>
+                <h3 className="font-semibold">{user?.name}</h3>
+                <p className="text-sm text-muted-foreground">{user?.email}</p>
+              </div>
+            </div>
+
+            <Separator />
+
+            {/* Name */}
+            <div className="space-y-2">
+              <Label htmlFor="name" className="text-xs uppercase tracking-widest text-muted-foreground">
+                Display Name
+              </Label>
+              <Input
+                id="name"
+                value={name}
+                onChange={(e) => setName(e.target.value)}
+                placeholder="Your name"
+                className="bg-secondary/50 border-transparent"
+                data-testid="settings-name-input"
+              />
+            </div>
+
+            {/* Email (Read-only) */}
+            <div className="space-y-2">
+              <Label htmlFor="email" className="text-xs uppercase tracking-widest text-muted-foreground">
+                Email Address
+              </Label>
+              <div className="relative">
+                <Mail className="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 text-muted-foreground" />
+                <Input
+                  id="email"
+                  value={user?.email}
+                  disabled
+                  className="pl-10 bg-secondary/30 border-transparent opacity-70"
+                />
+              </div>
+              <p className="text-xs text-muted-foreground">
+                Email cannot be changed
+              </p>
+            </div>
+
+            <Button
+              onClick={handleSave}
+              disabled={saving || name === user?.name}
+              className="bg-primary hover:brightness-110"
+              data-testid="save-settings-btn"
+            >
+              {saving ? (
+                <>
+                  <Loader2 className="w-4 h-4 mr-2 animate-spin" />
+                  Saving...
+                </>
+              ) : (
+                'Save Changes'
+              )}
+            </Button>
+          </CardContent>
+        </Card>
+
+        {/* Account Info */}
+        <Card className="border border-border/50">
+          <CardHeader>
+            <CardTitle className="flex items-center gap-2">
+              <Shield className="w-5 h-5" />
+              Account Information
+            </CardTitle>
+          </CardHeader>
+          <CardContent className="space-y-4">
+            <div className="flex justify-between text-sm">
+              <span className="text-muted-foreground">Account ID</span>
+              <code className="mono text-xs bg-secondary px-2 py-1 rounded">
+                {user?.id?.slice(0, 8)}...
+              </code>
+            </div>
+            <div className="flex justify-between text-sm">
+              <span className="text-muted-foreground">Member since</span>
+              <span>{new Date(user?.created_at).toLocaleDateString()}</span>
+            </div>
+          </CardContent>
+        </Card>
+      </div>
+    </div>
+  );
+}
