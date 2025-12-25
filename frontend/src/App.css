@@ -1,67 +1,128 @@
 /* Task Management Dashboard - Main Styles */
 
+@layer utilities {
+  /* Hover effects */
+  .hover-lift {
+    @apply transition-all duration-200;
+  }
+
+  .hover-lift:hover {
+    transform: translateY(-2px);
+  }
+}
+
 /* Layout */
 .dashboard-layout {
-    @apply min-h-screen flex;
+  min-height: 100vh;
+  display: flex;
 }
 
 .sidebar {
-    @apply w-64 border-r border-border bg-card fixed h-full z-40;
+  width: 16rem;
+  border-right: 1px solid hsl(var(--border));
+  background: hsl(var(--card));
+  position: fixed;
+  height: 100%;
+  z-index: 40;
 }
 
 .main-content {
-    @apply flex-1 ml-64;
+  flex: 1;
+  margin-left: 16rem;
 }
 
 /* Widget Cards */
 .stat-card {
-    @apply border border-border bg-card rounded-lg p-6 hover-lift;
+  border: 1px solid hsl(var(--border) / 0.5);
+  background: hsl(var(--card));
+  border-radius: 0.5rem;
+  padding: 1.5rem;
+  transition: all 0.2s;
+}
+
+.stat-card:hover {
+  transform: translateY(-2px);
 }
 
 .stat-card-value {
-    @apply text-3xl font-bold tracking-tight;
-    font-family: 'Chivo', sans-serif;
+  font-size: 1.875rem;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  font-family: 'Chivo', sans-serif;
 }
 
 .stat-card-label {
-    @apply text-xs uppercase tracking-widest text-muted-foreground font-medium mt-1;
+  font-size: 0.75rem;
+  text-transform: uppercase;
+  letter-spacing: 0.2em;
+  color: hsl(var(--muted-foreground));
+  font-weight: 500;
+  margin-top: 0.25rem;
 }
 
 /* Task List */
 .task-item {
-    @apply flex items-center gap-4 py-3 px-4 border-b border-border hover:bg-secondary/30 transition-colors cursor-pointer;
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  padding: 0.75rem 1rem;
+  border-bottom: 1px solid hsl(var(--border));
+  cursor: pointer;
+  transition: background-color 0.2s;
+}
+
+.task-item:hover {
+  background-color: hsl(var(--secondary) / 0.3);
 }
 
 .task-item:last-child {
-    @apply border-b-0;
+  border-bottom: none;
 }
 
 /* Auth Pages */
 .auth-container {
-    @apply min-h-screen flex items-center justify-center p-4;
-    background: linear-gradient(135deg, hsl(240, 10%, 3.9%) 0%, hsl(240, 10%, 8%) 100%);
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 1rem;
+  background: linear-gradient(135deg, hsl(240, 10%, 3.9%) 0%, hsl(240, 10%, 8%) 100%);
 }
 
 .auth-card {
-    @apply w-full max-w-md bg-card border border-border rounded-xl p-8;
+  width: 100%;
+  max-width: 28rem;
+  background: hsl(var(--card));
+  border: 1px solid hsl(var(--border));
+  border-radius: 0.75rem;
+  padding: 2rem;
 }
 
 /* Header */
 .header {
-    @apply glass sticky top-0 z-30 px-6 py-4 flex items-center justify-between;
+  position: sticky;
+  top: 0;
+  z-index: 30;
+  padding: 1rem 1.5rem;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  background: hsl(var(--background) / 0.7);
+  backdrop-filter: blur(24px);
+  border-bottom: 1px solid hsl(0 0% 100% / 0.1);
 }
 
 /* Responsive */
 @media (max-width: 768px) {
-    .sidebar {
-        @apply -translate-x-full;
-    }
-    
-    .sidebar.open {
-        @apply translate-x-0;
-    }
-    
-    .main-content {
-        @apply ml-0;
-    }
+  .sidebar {
+    transform: translateX(-100%);
+  }
+  
+  .sidebar.open {
+    transform: translateX(0);
+  }
+  
+  .main-content {
+    margin-left: 0;
+  }
 }
