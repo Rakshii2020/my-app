@@ -1,16 +1,5 @@
 /* Task Management Dashboard - Main Styles */
 
-@layer utilities {
-  /* Hover effects */
-  .hover-lift {
-    @apply transition-all duration-200;
-  }
-
-  .hover-lift:hover {
-    transform: translateY(-2px);
-  }
-}
-
 /* Layout */
 .dashboard-layout {
   min-height: 100vh;
